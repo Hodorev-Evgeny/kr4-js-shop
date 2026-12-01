@@ -1,0 +1,8 @@
+/* КР3, финальные улучшения. */
+.filter-panel__summary { cursor: pointer; min-height: 44px; padding: 8px 0; font-size: 1.2rem; font-weight: 700; }
+.filter-panel[open] .filter-panel__summary { margin-bottom: 12px; }
+.table-hint { color: var(--color-muted); margin: 0 0 12px; }
+.contact-form { margin-top: 16px; }
+@media (min-width: 768px) {
+    .table-hint { display: none; }
+}

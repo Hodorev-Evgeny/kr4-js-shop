@@ -1,0 +1,17 @@
+/* КР3, практика 13: доступность интерфейса. */
+:root { --color-success: #126b28; }
+.skip-link { position: absolute; top: 8px; left: 12px; z-index: 120; padding: 12px 16px; background: var(--color-bg); color: var(--color-primary-dark); border: 2px solid currentColor; border-radius: 6px; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+:focus-visible { outline: 3px solid var(--color-primary) !important; outline-offset: 3px !important; }
+main:focus { outline: none; }
+.site-nav__link[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+.review-card__rating { color: #825300; }
+.table-wrapper { padding: 4px; }
+.product-card__button, .order-form__checkbox { min-height: 44px; }
+.order-form__input, .order-form__select, .order-form__textarea, .filters-form input[type="number"] { border-color: #777; }
+.button--secondary { border-color: currentColor; }
+[aria-invalid="true"] { border-color: var(--color-danger) !important; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

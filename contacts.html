@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Контактная информация и сведения об учебном интернет-магазине ShopProject.">
+  <title>Контакты — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/final-responsive.css">
+  <link rel="stylesheet" href="css/js-check.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="product.html">Товар</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="order.html">Заказ</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__link--active" aria-current="page" href="contacts.html">Контакты</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Контакты</span>
+    </nav>
+
+    <section class="page-intro container">
+      <p class="page-intro__eyebrow">Контакты</p>
+      <h1 class="page-intro__title">Связь и информация о проекте</h1>
+      <p class="page-intro__text">
+        Отдельная страница демонстрирует многостраничную структуру сайта
+        и единую навигацию.
+      </p>
+    </section>
+
+    <section class="section container" id="project-info">
+      <div class="info-grid">
+        <article class="info-card">
+          <h2 class="info-card__title">Учебный проект</h2>
+          <p class="info-card__text">Дисциплина: «Фронтенд и бэкенд разработка».</p>
+        </article>
+
+        <article class="info-card">
+          <h2 class="info-card__title">Репозиторий</h2>
+          <p class="info-card__text">
+            Проект хранится в GitHub и публикуется через GitHub Pages.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h2 class="info-card__title">Навигация</h2>
+          <p class="info-card__text">
+            Со страницы можно перейти на главную, в каталог
+            или к нужному разделу главной страницы.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 class="section__title">Контактные данные</h2>
+
+      <address class="contact-card">
+        <p class="contact-card__row"><strong>Проект:</strong> ShopProject</p>
+        <p class="contact-card__row">
+          <strong>E-mail:</strong>
+          <a href="mailto:student@example.com">student@example.com</a>
+        </p>
+        <p class="contact-card__row">
+          <strong>Телефон:</strong>
+          <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        </p>
+      </address>
+    </section>
+
+    <section class="section container" id="feedback">
+      <h2 class="section__title">Обратная связь</h2>
+      <p>
+        Для оформления заявки выберите товар на главной странице или в каталоге
+        и нажмите кнопку «Заказать».
+      </p>
+      <a class="button button--primary" href="index.html#popular">Перейти к товарам</a>
+      <form class="order-form order-form--page contact-form" id="feedback-form" action="#">
+        <div class="order-form__field">
+          <label class="order-form__label" for="contact-name">Имя</label>
+          <input class="order-form__input" id="contact-name" name="name" autocomplete="name" minlength="2" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="contact-email">E-mail</label>
+          <input class="order-form__input" id="contact-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="order-form__field">
+          <label class="order-form__label" for="contact-message">Сообщение</label>
+          <textarea class="order-form__textarea" id="contact-message" name="message" minlength="5" required></textarea>
+        </div>
+        <div class="order-form__actions"><button class="button button--primary" type="submit">Отправить сообщение</button></div>
+        <p class="success-message" id="feedback-status" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <p class="site-footer__text">&copy; 2026 Учебный проект.</p>
+      <a class="site-footer__link" href="index.html">На главную</a>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+</body>
+</html>

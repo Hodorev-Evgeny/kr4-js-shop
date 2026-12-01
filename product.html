@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Подробная карточка учебного товара с характеристиками, ценой и ссылкой на оформление заказа.">
+  <title>Товар — ShopProject</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/accessibility.css">
+  <link rel="stylesheet" href="css/final-responsive.css">
+  <link rel="stylesheet" href="css/js-check.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/modal.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__link--active" aria-current="page" href="product.html">Товар</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="order.html">Заказ</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current" aria-current="page">Товар</span>
+    </nav>
+
+    <section class="product-detail container">
+      <div class="product-detail__visual">
+        <span class="product-detail__badge">Хит</span>
+        <img class="product-detail__image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+                 srcset="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=360&q=80 360w, https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80 900w"
+                 sizes="(min-width: 768px) 380px, calc(100vw - 32px)" alt="Беспроводные наушники — изображение товара 1" width="900" height="700" decoding="async">
+      </div>
+
+      <div class="product-detail__content">
+        <p class="product-detail__eyebrow">Учебный товар</p>
+        <h1 class="product-detail__title">Товар 1</h1>
+        <p class="product-detail__description">
+          Подробная карточка товара демонстрирует расширенное описание,
+          характеристики, цену, статус наличия и сценарий перехода к оформлению заказа.
+        </p>
+
+        <ul class="product-detail__features">
+          <li>Подходит для демонстрации структуры интернет-магазина</li>
+          <li>Карточка оформлена по БЭМ</li>
+          <li>Характеристики вынесены в отдельную таблицу</li>
+        </ul>
+
+        <p class="product-detail__price">1000 руб.</p>
+
+        <div class="product-detail__actions">
+          <a class="button button--primary" href="order.html">Оформить заказ</a>
+          <a class="button button--secondary" href="catalog.html">Назад в каталог</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="specifications-title">
+      <h2 class="section__title" id="specifications-title">Расширенные характеристики</h2>
+
+      <p class="table-hint" id="table-hint">На узком экране таблицу можно прокручивать горизонтально.</p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Таблица характеристик с горизонтальной прокруткой">
+        <table class="product-table">
+          <caption>Характеристики товара 1</caption>
+          <thead>
+            <tr>
+              <th scope="col">Параметр</th>
+              <th scope="col">Значение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Категория</th>
+              <td>Учебный товар</td>
+            </tr>
+            <tr>
+              <th scope="row">Артикул</th>
+              <td>SP-001</td>
+            </tr>
+            <tr>
+              <th scope="row">Цена</th>
+              <td>1000 руб.</td>
+            </tr>
+            <tr>
+              <th scope="row">Наличие</th>
+              <td>В наличии</td>
+            </tr>
+            <tr>
+              <th scope="row">Материал</th>
+              <td>Демонстрационный</td>
+            </tr>
+            <tr>
+              <th scope="row">Гарантия</th>
+              <td>12 месяцев</td>
+            </tr>
+            <tr>
+              <th scope="row">Доставка</th>
+              <td>1–3 учебных дня</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+
+    <section class="section container reviews" aria-labelledby="reviews-title">
+      <div class="section__header">
+        <div>
+          <p class="section__eyebrow">Мнения покупателей</p>
+          <h2 class="section__title" id="reviews-title">Отзывы</h2>
+        </div>
+        <span class="reviews__summary">4,8 из 5</span>
+      </div>
+
+      <div class="reviews__grid">
+        <article class="review-card">
+          <div class="review-card__header">
+            <strong class="review-card__author">Анна</strong>
+            <span class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</span>
+          </div>
+          <p class="review-card__text">Удобная карточка товара: характеристики читаются быстро, а оформить заявку можно сразу со страницы.</p>
+          <time class="review-card__date" datetime="2026-10-18">18 октября 2026</time>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__header">
+            <strong class="review-card__author">Максим</strong>
+            <span class="review-card__rating" aria-label="Оценка 5 из 5">★★★★★</span>
+          </div>
+          <p class="review-card__text">Понравилось, что цена, наличие и основные параметры собраны в одном месте.</p>
+          <time class="review-card__date" datetime="2026-10-16">16 октября 2026</time>
+        </article>
+
+        <article class="review-card">
+          <div class="review-card__header">
+            <strong class="review-card__author">Илья</strong>
+            <span class="review-card__rating" aria-label="Оценка 4 из 5">★★★★☆</span>
+          </div>
+          <p class="review-card__text">Страница понятная, особенно удобно возвращаться в каталог и переходить к заказу.</p>
+          <time class="review-card__date" datetime="2026-10-12">12 октября 2026</time>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container faq" aria-labelledby="faq-title">
+      <p class="section__eyebrow">Помощь</p>
+      <h2 class="section__title" id="faq-title">Часто задаваемые вопросы</h2>
+
+      <div class="faq__list">
+        <details class="faq__item">
+          <summary class="faq__question">Как оформить заказ?</summary>
+          <p class="faq__answer">Нажмите «Оформить заказ» на странице товара или «Заказать» в каталоге. Откроется форма заявки.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">Можно ли изменить выбранный товар?</summary>
+          <p class="faq__answer">Да. Вернитесь в каталог и выберите другую карточку. В быстром модальном окне название выбранного товара обновится автоматически.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">Какие поля обязательны?</summary>
+          <p class="faq__answer">Имя, e-mail, телефон, тема заявки и согласие на обработку данных отмечены как обязательные средствами HTML-валидации.</p>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">Где посмотреть характеристики?</summary>
+          <p class="faq__answer">Основные характеристики находятся в таблице выше: там указаны категория, артикул, цена, наличие, гарантия и доставка.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <p class="site-footer__text">&copy; 2026 Учебный проект.</p>
+      <a class="site-footer__link" href="catalog.html">Каталог</a>
+    </div>
+  </footer>
+
+  <a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+</body>
+</html>

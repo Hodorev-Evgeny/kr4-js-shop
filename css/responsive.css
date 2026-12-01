@@ -1,0 +1,79 @@
+/* КР3: Mobile First. Сначала узкий экран, затем расширение через min-width. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { overflow-wrap: anywhere; }
+img, video { max-width: 100%; height: auto; }
+.container { width: min(calc(100% - 32px), var(--container-width)); }
+.site-header__inner, .site-footer__inner, .section__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.site-nav { width: 100%; min-width: 0; }
+.site-nav__list { justify-content: flex-start; gap: 4px 12px; }
+.site-nav__link { padding: 8px 0; }
+.hero { padding: clamp(20px, 5vw, 48px); }
+.hero__title, .page-intro__title { font-size: clamp(1.7rem, 5vw, 2.6rem); }
+.page-intro { padding: clamp(16px, 4vw, 32px); }
+.section__link { white-space: normal; }
+.products-grid, .info-grid, .advantages, .reviews__grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+.catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "filters" "products";
+}
+.catalog-filters { position: static; min-width: 0; }
+.catalog-products, .product-card, .product-card__body, .product-detail__content { min-width: 0; }
+.filters-form fieldset { min-width: 0; }
+.product-detail { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.product-card__image { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; padding: 0; }
+.product-detail__image { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; padding: 16px; }
+.hero__actions, .product-card__actions, .product-detail__actions, .order-form__actions { flex-direction: column; }
+.button { width: 100%; min-height: 44px; }
+.order-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.order-form__field { min-width: 0; margin-bottom: 0; }
+.order-form__input, .order-form__select, .order-form__textarea { min-width: 0; width: 100%; min-height: 44px; }
+.order-form__textarea { min-height: 120px; resize: vertical; }
+.order-form--page { padding: clamp(16px, 3vw, 24px); }
+.order-form__actions { margin-top: 4px; }
+.table-wrapper { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.product-table { min-width: 540px; }
+.order-dialog, .order-dialog--enhanced { max-width: calc(100% - 24px); width: min(calc(100% - 24px), 560px); max-height: calc(100dvh - 24px); overflow: auto; padding: 16px; }
+.order-summary { grid-template-columns: minmax(0, 1fr); }
+.order-summary__product { white-space: normal; }
+.order-summary__total { flex-wrap: wrap; }
+.order-dialog__close { flex-shrink: 0; min-width: 44px; min-height: 44px; }
+.quantity-control__button { width: 44px; height: 44px; }
+.back-to-top { right: 12px; bottom: 12px; }
+.site-footer { padding-bottom: 80px; }
+
+@media (min-width: 560px) {
+    .products-grid, .info-grid, .advantages, .reviews__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero__actions, .product-card__actions, .product-detail__actions, .order-form__actions { flex-direction: row; }
+    .button { width: auto; }
+    .order-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+    .container { width: min(calc(100% - 48px), var(--container-width)); }
+    .site-header__inner, .site-footer__inner, .section__header { flex-direction: row; align-items: center; justify-content: space-between; }
+    .site-nav { width: auto; }
+    .site-nav__list { justify-content: flex-end; gap: 4px 16px; }
+    .products-grid, .info-grid, .reviews__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .product-detail { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
+    .order-form--page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .order-form--page .order-form__field:has(textarea),
+    .order-form--page .order-form__field--checkbox,
+    .order-form--page .order-form__actions,
+    .order-form--page .success-message { grid-column: 1 / -1; }
+    .order-dialog { padding: 24px; }
+}
+@media (min-width: 1024px) {
+    .catalog-layout { grid-template-columns: 260px minmax(0, 1fr); grid-template-areas: "filters products"; align-items: start; }
+    .catalog-filters { position: sticky; top: 24px; }
+    .catalog-products .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .back-to-top { right: 24px; bottom: 24px; }
+}
+@media (min-width: 1440px) {
+    .catalog-products .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
