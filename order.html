@@ -10,8 +10,15 @@
   <link rel="stylesheet" href="css/accessibility.css">
   <link rel="stylesheet" href="css/final-responsive.css">
   <link rel="stylesheet" href="css/js-check.css">
+  <link rel="stylesheet" href="css/shop.css">
   <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/compare.js" defer></script>
+  <script src="js/theme.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -46,6 +53,12 @@
         </ul>
       </nav>
     </div>
+    <nav class="shop-nav container" aria-label="Действия магазина">
+    <a class="shop-nav__link" href="cart.html">Корзина (<span data-count="cart">0</span>)</a>
+    <a class="shop-nav__link" href="favorites.html">Избранное (<span data-count="favorites">0</span>)</a>
+    <a class="shop-nav__link" href="compare.html">Сравнение (<span data-count="compare">0</span>)</a>
+    <button class="button button--secondary" id="theme-toggle" type="button" data-action="theme" aria-pressed="false">Тёмная тема</button>
+  </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -64,7 +77,7 @@
     </section>
 
     <section class="section container">
-      <form class="order-form order-form--page" action="#" method="post">
+      <form class="order-form order-form--page" id="page-order-form" action="#" method="post">
         <div class="order-form__field">
           <label class="order-form__label" for="page-order-name">Имя</label>
           <input class="order-form__input" id="page-order-name" name="name" type="text" minlength="2" required autocomplete="name">
@@ -92,10 +105,8 @@
           <label class="order-form__label" for="page-order-product">Товар</label>
           <select class="order-form__select" id="page-order-product" name="product" required>
             <option value="">Выберите товар</option>
-            <option value="Товар 1">Товар 1 — 1000 руб.</option>
-            <option value="Товар 2">Товар 2 — 1500 руб.</option>
-            <option value="Товар 3">Товар 3 — 2000 руб.</option>
           </select>
+          <p class="order-form__hint" id="checkout-summary" role="status"></p>
         </div>
 
         <div class="order-form__field">
@@ -120,6 +131,7 @@
           <a class="button button--secondary" href="product.html">Вернуться к товару</a>
           <button class="button button--primary" type="submit">Отправить заявку</button>
         </div>
+        <p class="success-message" id="page-order-status" role="status" hidden></p>
       </form>
     </section>
   </main>
@@ -132,5 +144,6 @@
   </footer>
 
   <a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+  <p class="shop-status" id="shop-status" role="status" aria-live="polite"></p>
 </body>
 </html>

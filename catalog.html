@@ -10,8 +10,15 @@
   <link rel="stylesheet" href="css/accessibility.css">
   <link rel="stylesheet" href="css/final-responsive.css">
   <link rel="stylesheet" href="css/js-check.css">
+  <link rel="stylesheet" href="css/shop.css">
   <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/compare.js" defer></script>
+  <script src="js/theme.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -45,6 +52,12 @@
         </ul>
       </nav>
     </div>
+    <nav class="shop-nav container" aria-label="Действия магазина">
+    <a class="shop-nav__link" href="cart.html">Корзина (<span data-count="cart">0</span>)</a>
+    <a class="shop-nav__link" href="favorites.html">Избранное (<span data-count="favorites">0</span>)</a>
+    <a class="shop-nav__link" href="compare.html">Сравнение (<span data-count="compare">0</span>)</a>
+    <button class="button button--secondary" id="theme-toggle" type="button" data-action="theme" aria-pressed="false">Тёмная тема</button>
+  </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -67,147 +80,30 @@
         <details class="filter-panel" open>
           <summary class="filter-panel__summary">Фильтры каталога</summary>
 
-        <form class="filters-form" action="#" method="get">
+        <form class="filters-form" id="catalog-filters-form" action="#">
+          <div class="catalog-field"><label for="catalog-search">Поиск по названию</label><input id="catalog-search" type="search" placeholder="Например, ноутбук"></div>
+          <div class="catalog-field"><label for="catalog-category">Категория</label><select id="catalog-category"><option value="all">Все товары</option><option value="popular">Популярные</option><option value="new">Новинки</option></select></div>
           <fieldset>
-            <legend>Категория</legend>
-
-            <label>
-              <input type="checkbox" name="category" value="all">
-              Все товары
-            </label>
-
-            <label>
-              <input type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
-
-            <label>
-              <input type="checkbox" name="category" value="new">
-              Новинки
-            </label>
+            <legend>Цена, руб.</legend>
+            <label for="price-from">От</label><input id="price-from" name="price-from" type="number" min="0" placeholder="0">
+            <label for="price-to">До</label><input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
           </fieldset>
-
-          <fieldset>
-            <legend>Цена</legend>
-
-            <label for="price-from">От</label>
-            <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-            <label for="price-to">До</label>
-            <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
-
+          <div class="catalog-field"><label for="catalog-sort">Сортировка</label><select id="catalog-sort"><option value="default">По умолчанию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="name">По названию</option></select></div>
+          <p class="field-error" id="filter-error" role="status"></p>
           <button class="button button--primary" type="submit">Применить</button>
+          <button class="button button--secondary" type="reset">Сбросить</button>
         </form>
         </details>
       </aside>
 
       <section class="catalog-products">
         <h2 class="section__title">Список товаров</h2>
+        <p class="catalog-result" id="catalog-count" role="status" aria-live="polite"></p>
 
-        <div class="products-grid">
-          <article class="product-card product-card--featured">
-            <img class="product-card__image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
-                 srcset="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=360&q=80 360w, https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80 900w"
-                 sizes="(min-width: 1440px) 350px, (min-width: 768px) 33vw, (min-width: 560px) 50vw, calc(100vw - 32px)" alt="Беспроводные наушники" width="900" height="700" loading="lazy" decoding="async">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Беспроводные наушники</h3>
-              <p class="product-card__description">Беспроводные наушники для музыки, учёбы и повседневного использования.</p>
-              <p class="product-card__price">1000 руб.</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product.html" aria-label="Подробнее: Беспроводные наушники">Подробнее</a>
-                <button class="button button--primary product-card__button" type="button" aria-label="Заказать: Беспроводные наушники" data-product="Беспроводные наушники">
-                  Заказать
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="https://images.unsplash.com/photo-1634306625640-04ac053e544b?auto=format&fit=crop&w=900&q=80"
-                 srcset="https://images.unsplash.com/photo-1634306625640-04ac053e544b?auto=format&fit=crop&w=360&q=80 360w, https://images.unsplash.com/photo-1634306625640-04ac053e544b?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1634306625640-04ac053e544b?auto=format&fit=crop&w=900&q=80 900w"
-                 sizes="(min-width: 1440px) 350px, (min-width: 768px) 33vw, (min-width: 560px) 50vw, calc(100vw - 32px)" alt="Механическая клавиатура" width="900" height="700" loading="lazy" decoding="async">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Механическая клавиатура</h3>
-              <p class="product-card__description">Механическая клавиатура для работы, учёбы и игр.</p>
-              <p class="product-card__price">1500 руб.</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product.html" aria-label="Подробнее: Механическая клавиатура">Подробнее</a>
-                <button class="button button--primary product-card__button" type="button" aria-label="Заказать: Механическая клавиатура" data-product="Механическая клавиатура">
-                  Заказать
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30e?auto=format&fit=crop&w=900&q=80"
-                 srcset="https://images.unsplash.com/photo-1523275335684-37898b6baf30e?auto=format&fit=crop&w=360&q=80 360w, https://images.unsplash.com/photo-1523275335684-37898b6baf30e?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1523275335684-37898b6baf30e?auto=format&fit=crop&w=900&q=80 900w"
-                 sizes="(min-width: 1440px) 350px, (min-width: 768px) 33vw, (min-width: 560px) 50vw, calc(100vw - 32px)" alt="Умные часы" width="900" height="700" loading="lazy" decoding="async">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Умные часы</h3>
-              <p class="product-card__description">Умные часы для уведомлений и контроля активности.</p>
-              <p class="product-card__price">2000 руб.</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product.html" aria-label="Подробнее: Умные часы">Подробнее</a>
-                <button class="button button--primary product-card__button" type="button" aria-label="Заказать: Умные часы" data-product="Умные часы">
-                  Заказать
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=900&q=80"
-                 srcset="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=360&q=80 360w, https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=900&q=80 900w"
-                 sizes="(min-width: 1440px) 350px, (min-width: 768px) 33vw, (min-width: 560px) 50vw, calc(100vw - 32px)" alt="Цифровая камера" width="900" height="700" loading="lazy" decoding="async">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Цифровая камера</h3>
-              <p class="product-card__description">Компактная цифровая камера для фото и видеосъёмки.</p>
-              <p class="product-card__price">2500 руб.</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product.html" aria-label="Подробнее: Цифровая камера">Подробнее</a>
-                <button class="button button--primary product-card__button" type="button" aria-label="Заказать: Цифровая камера" data-product="Цифровая камера">
-                  Заказать
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&w=900&q=80"
-                 srcset="https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&w=360&q=80 360w, https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&w=900&q=80 900w"
-                 sizes="(min-width: 1440px) 350px, (min-width: 768px) 33vw, (min-width: 560px) 50vw, calc(100vw - 32px)" alt="Ноутбук" width="900" height="700" loading="lazy" decoding="async">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Ноутбук</h3>
-              <p class="product-card__description">Универсальный ноутбук для учёбы, работы и мультимедиа.</p>
-              <p class="product-card__price">3000 руб.</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product.html" aria-label="Подробнее: Ноутбук">Подробнее</a>
-                <button class="button button--primary product-card__button" type="button" aria-label="Заказать: Ноутбук" data-product="Ноутбук">
-                  Заказать
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80"
-                 srcset="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=360&q=80 360w, https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80 900w"
-                 sizes="(min-width: 1440px) 350px, (min-width: 768px) 33vw, (min-width: 560px) 50vw, calc(100vw - 32px)" alt="Компьютерная мышь" width="900" height="700" loading="lazy" decoding="async">
-            <div class="product-card__body">
-              <h3 class="product-card__title">Компьютерная мышь</h3>
-              <p class="product-card__description">Удобная компьютерная мышь для повседневной работы и учёбы.</p>
-              <p class="product-card__price">3500 руб.</p>
-              <div class="product-card__actions">
-                <a class="button button--secondary" href="product.html" aria-label="Подробнее: Компьютерная мышь">Подробнее</a>
-                <button class="button button--primary product-card__button" type="button" aria-label="Заказать: Компьютерная мышь" data-product="Компьютерная мышь">
-                  Заказать
-                </button>
-              </div>
-            </div>
-          </article>
+        <div class="products-grid" id="catalog-grid">
+          <noscript>Для отображения товаров включите JavaScript.</noscript>
         </div>
+        <nav class="pagination" id="pagination" aria-label="Страницы каталога"></nav>
       </section>
     </section>
     <section class="section container js-check" aria-labelledby="js-check-title">
@@ -342,5 +238,6 @@
 
   <p class="success-message container" id="success-message" role="status" aria-live="polite" hidden>Форма успешно отправлена!</p>
   <a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+  <p class="shop-status" id="shop-status" role="status" aria-live="polite"></p>
 </body>
 </html>

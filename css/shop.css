@@ -1,0 +1,47 @@
+/* КР4: интерактивный магазин. */
+.shop-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 auto; padding: 8px 0; }
+.shop-nav .button { width: auto; min-height: 44px; padding: 8px 12px; }
+.shop-nav__link { padding: 8px 10px; text-decoration: none; border: 1px solid var(--color-border); border-radius: 6px; }
+.shop-nav__link[aria-current="page"] { border-color: var(--color-primary); font-weight: 700; }
+.catalog-field { display: grid; gap: 4px; }
+.catalog-field input, .catalog-field select { width: 100%; min-width: 0; min-height: 44px; padding: 8px; font: inherit; color: var(--color-text); background: var(--color-bg); border: 1px solid #777; border-radius: 6px; }
+.catalog-result { color: var(--color-muted); }
+.product-category, .product-stock, .old-price { color: var(--color-muted); font-size: .9rem; margin: 0; }
+.old-price { font-weight: 400; }
+.product-card__actions { gap: 8px; }
+.product-card__actions .button { flex: 1 1 115px; }
+@media (max-width: 559px) { .product-card__actions .button { flex: 0 0 auto; } }
+.button[aria-pressed="true"] { background: var(--color-surface-accent); border-color: var(--color-primary); color: var(--color-primary-dark); }
+.pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.pagination .button { width: auto; }
+.empty-state { grid-column: 1 / -1; padding: 20px; background: var(--color-surface); border-radius: 8px; }
+.cart-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); margin-bottom: 12px; align-items: center; }
+.cart-row__image { width: 120px; height: 96px; object-fit: cover; border-radius: 6px; }
+.cart-row__info h2 { font-size: 1.15rem; margin: 0; }
+.cart-row__info p { margin: 4px 0; }
+.cart-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cart-controls .button { width: auto; }
+.cart-quantity { min-width: 2ch; text-align: center; }
+.cart-summary { padding: 20px; background: var(--color-surface-accent); border-radius: 8px; }
+.cart-summary p { margin-top: 0; }
+.cart-summary__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.compare-table { min-width: 600px; }
+.compare-table th, .compare-table td { min-width: 150px; vertical-align: top; }
+.compare-table .button { width: auto; }
+.field-error { color: var(--color-danger); font-size: .9rem; margin: 6px 0 0; }
+.field-error:empty { display: none; }
+.shop-status { position: fixed; bottom: 76px; left: 16px; right: 16px; z-index: 110; margin: 0; padding: 0; pointer-events: none; }
+.shop-status--visible { padding: 14px; border: 1px solid var(--color-primary); border-radius: 8px; background: var(--color-bg); color: var(--color-text); box-shadow: 0 4px 18px #0003; }
+[hidden] { display: none !important; }
+@media (min-width: 768px) {
+    .cart-row { grid-template-columns: 120px minmax(0, 1fr) auto auto; }
+    .shop-status { max-width: 420px; left: auto; right: 84px; bottom: 24px; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --color-bg: #151a22; --color-text: #f0f3f8; --color-muted: #b7c3d2; --color-primary: #83bfff; --color-primary-dark: #bedcff; --color-border: #526170; --color-surface: #202a36; --color-surface-accent: #23364e; --color-danger: #ffb0bd; --color-success: #9ee5ac; --color-success-bg: #203b2a; }
+[data-theme="dark"] .button--primary, [data-theme="dark"] .back-to-top, [data-theme="dark"] .product-detail__badge { background: #165897; border-color: #83bfff; color: #fff; }
+[data-theme="dark"] .button--primary:hover, [data-theme="dark"] .back-to-top:hover { background: #114579; }
+[data-theme="dark"] .button--secondary, [data-theme="dark"] .quantity-control__button { color: var(--color-text); background: var(--color-surface); border-color: var(--color-primary); }
+[data-theme="dark"] .button--secondary:hover, [data-theme="dark"] .button[aria-pressed="true"] { background: var(--color-surface-accent); color: var(--color-primary-dark); }
+[data-theme="dark"] .order-dialog, [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: var(--color-bg); color: var(--color-text); }
+[data-theme="dark"] .order-dialog__close { color: var(--color-text); }
+[data-theme="dark"] .review-card__rating { color: #ffcf77; }

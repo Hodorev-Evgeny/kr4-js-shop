@@ -10,8 +10,15 @@
   <link rel="stylesheet" href="css/accessibility.css">
   <link rel="stylesheet" href="css/final-responsive.css">
   <link rel="stylesheet" href="css/js-check.css">
+  <link rel="stylesheet" href="css/shop.css">
   <script src="js/data.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/compare.js" defer></script>
+  <script src="js/theme.js" defer></script>
   <script src="js/modal.js" defer></script>
+  <script src="js/validation.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body id="top">
@@ -45,6 +52,12 @@
         </ul>
       </nav>
     </div>
+    <nav class="shop-nav container" aria-label="Действия магазина">
+    <a class="shop-nav__link" href="cart.html">Корзина (<span data-count="cart">0</span>)</a>
+    <a class="shop-nav__link" href="favorites.html">Избранное (<span data-count="favorites">0</span>)</a>
+    <a class="shop-nav__link" href="compare.html">Сравнение (<span data-count="compare">0</span>)</a>
+    <button class="button button--secondary" id="theme-toggle" type="button" data-action="theme" aria-pressed="false">Тёмная тема</button>
+  </nav>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -135,5 +148,6 @@
     </div>
   </footer>
   <a class="back-to-top" href="#top" aria-label="Наверх">↑</a>
+  <p class="shop-status" id="shop-status" role="status" aria-live="polite"></p>
 </body>
 </html>
